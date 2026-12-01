@@ -22,8 +22,8 @@
     "sog": 1.1
   },
   "goalie": {
-    "shutouts": 1.2,
-    "wins": 1.2,
+    "shutouts": 1.15,
+    "wins": 1.25,
     "gaa": 1.15,
     "sv_pct": 1.15
   }
