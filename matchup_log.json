@@ -118,8 +118,8 @@
           "mattias samuelsson": {
             "name": "Mattias Samuelsson",
             "team": "mine",
-            "status": "ACTIVE",
-            "injured": false
+            "status": "OUT",
+            "injured": true
           },
           "shayne gostisbehere": {
             "name": "Shayne Gostisbehere",
@@ -177,15 +177,22 @@
             "from": "ACTIVE",
             "to": "DAY_TO_DAY",
             "date": "2026-11-30"
+          },
+          {
+            "name": "Mattias Samuelsson",
+            "team": "mine",
+            "from": "ACTIVE",
+            "to": "OUT",
+            "date": "2026-12-05"
           }
         ],
-        "last_snapshot": "2026-12-04",
+        "last_snapshot": "2026-12-05",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
               "me": 105.0,
-              "opp": 85.0,
+              "opp": 87.0,
               "winner": "mine"
             },
             "A": {
@@ -195,74 +202,74 @@
             },
             "+/-": {
               "me": 147.0,
-              "opp": 5.0,
+              "opp": 4.0,
               "winner": "mine"
             },
             "PIM": {
               "me": 189.0,
-              "opp": 200.0,
+              "opp": 202.0,
               "winner": "opp"
             },
             "PPP": {
               "me": 80.0,
-              "opp": 95.0,
+              "opp": 97.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 741.0,
-              "opp": 604.0,
+              "me": 742.0,
+              "opp": 609.0,
               "winner": "mine"
             },
             "HIT": {
               "me": 276.0,
-              "opp": 388.0,
+              "opp": 389.0,
               "winner": "opp"
             },
             "W": {
-              "me": 24.0,
+              "me": 25.0,
               "opp": 25.0,
-              "winner": "opp"
+              "winner": "tie"
             },
             "SO": {
-              "me": 2.0,
+              "me": 3.0,
               "opp": 3.0,
-              "winner": "opp"
+              "winner": "tie"
             },
             "GAA": {
-              "me": 2.399,
+              "me": 2.34,
               "opp": 2.198,
               "winner": "opp"
             },
             "SV%": {
-              "me": 0.9093,
+              "me": 0.9108,
               "opp": 0.9049,
               "winner": "mine"
             }
           },
           "my_wins": 5,
-          "opp_wins": 6,
-          "predicted_winner": "opp"
+          "opp_wins": 4,
+          "predicted_winner": "mine"
         },
         "actual_live": {
           "cats": {
             "W": {
-              "me": 1.0,
-              "result": "LOSS"
+              "me": 2.0,
+              "result": "TIE"
             },
             "PPP": {
               "me": 4.0,
-              "result": "TIE"
+              "result": "LOSS"
             },
             "SO": {
-              "me": 0.0,
-              "result": "TIE"
+              "me": 1.0,
+              "result": "WIN"
             },
             "GAA": {
-              "me": 2.03102962,
+              "me": 1.34705332,
               "result": "WIN"
             },
             "SV%": {
-              "me": 0.92,
+              "me": 0.94202899,
               "result": "WIN"
             },
             "G": {
@@ -279,10 +286,10 @@
             },
             "PIM": {
               "me": 6.0,
-              "result": "TIE"
+              "result": "LOSS"
             },
             "SOG": {
-              "me": 62.0,
+              "me": 63.0,
               "result": "WIN"
             },
             "HIT": {
@@ -290,9 +297,9 @@
               "result": "LOSS"
             }
           },
-          "my_wins": 6,
-          "opp_wins": 2,
-          "ties": 3,
+          "my_wins": 7,
+          "opp_wins": 3,
+          "ties": 1,
           "winner": "mine"
         }
       },
@@ -1524,5 +1531,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-04T17:54:40.739849+00:00"
+  "updated_at": "2026-12-05T17:55:48.588006+00:00"
 }
