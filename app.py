@@ -931,7 +931,7 @@ def render_tab(player_type, key_prefix, sort_col, display_cols):
 
 
 # ----------------------------------------------------------------------
-# Onglet Agents libres & Prospects
+# Onglet Meilleurs joueurs disponibles (ESPN) & Prospects
 # ----------------------------------------------------------------------
 _FA_RATE_CATS = {"GAA", "SV%"}   # déjà des moyennes : jamais divisées par GP
 
@@ -1032,6 +1032,26 @@ def render_fa_leaders():
     cats = [lbl for lbl, _ in (de.SKATER_CATS if ptype == "skater"
                                else de.GOALIE_CATS)]
 
+    # Valeur / Valeur/$M : mêmes z-scores composites que les onglets
+    # Patineurs/Gardiens (réglages sauvegardés du Pool STM).
+    cfg = de.load_settings()
+    scored = de.compute_scores(
+        players_with_cap(ptype), ptype,
+        cfg.get("skater" if ptype == "skater" else "goalie"),
+        int(cfg.get("min_gp", 20)),
+        youth_weight=float(cfg.get("youth_w", 0.15)),
+        ref_age=int(cfg.get("ref_age", 27)),
+        **({"weights_d": cfg.get("def")} if ptype == "skater" else {}))
+    sc_by_id = {str(s["playerId"]): s for s in scored}
+
+    def _val(p, key):
+        return sc_by_id.get(str(p.get("playerId")), {}).get(key)
+
+    _val_cfg = {
+        "Valeur": st.column_config.NumberColumn("Valeur", format="%.2f"),
+        "Valeur/$M": st.column_config.NumberColumn("Valeur/$M", format="%.2f"),
+    }
+
     def _fmt_val(cat, v):
         if v is None:
             return "—"
@@ -1060,6 +1080,8 @@ def render_fa_leaders():
             "GP": p.get("gp") or 0,
             f"Nb top {top_n}": len(h["cats"]),
             "Score": h["score"],
+            "Valeur": _val(p, "value"),
+            "Valeur/$M": _val(p, "value_per_m"),
             "Catégories": ", ".join(f"{c} #{r}" for c, r in
                                     sorted(h["cats"].items(),
                                            key=lambda t: t[1])),
@@ -1069,12 +1091,15 @@ def render_fa_leaders():
         rows.append(row)
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
-                     height=min(600, 35 * len(rows) + 40))
+                     height=min(600, 35 * len(rows) + 40),
+                     column_config=_val_cfg)
         st.caption(
             f"{len(rows)} joueurs disponibles dans au moins 2 catégories. "
             f"Score = somme de ({top_n} + 1 − rang) sur chaque catégorie "
             "(départage à nombre de top égal). Valeurs des colonnes de "
-            "catégorie : totaux de la saison."
+            "catégorie : totaux de la saison. Valeur et Valeur/$M : mêmes "
+            "calculs que les onglets Patineurs/Gardiens (vide sous le GP "
+            "minimum des réglages ou sans contrat)."
         )
     else:
         st.info(f"Aucun joueur disponible n'est dans le top {top_n} de "
@@ -1098,9 +1123,12 @@ def render_fa_leaders():
                 "GP": t["player"].get("gp") or 0,
                 cat: _fmt_val(cat, t["value"]),
                 f"Nb top {top_n}": n_by_id.get(str(t["player"].get("playerId")), 1),
+                "Valeur": _val(t["player"], "value"),
+                "Valeur/$M": _val(t["player"], "value_per_m"),
             } for t in top])
             st.dataframe(df_cat, hide_index=True, width="stretch",
-                         height=min(740, 35 * len(df_cat) + 40))
+                         height=min(740, 35 * len(df_cat) + 40),
+                         column_config=_val_cfg)
 
 
 def render_fa_tab():
@@ -1243,7 +1271,7 @@ def render_fa_tab():
 # ----------------------------------------------------------------------
 tab_s, tab_g, tab_d, tab_c, tab_fa, tab_cls, tab_ret, tab_aide = st.tabs(
     ["⚡ Patineurs", "🥅 Gardiens", "🎯 Repêchage et Settings", "🥊 Pool STM",
-     "🔍 Agents libres & Prospects", "🏆 Classements LNH", "🛠️ Statut joueurs",
+     "🔍 Meilleurs joueurs disponibles (ESPN)", "🏆 Classements LNH", "🛠️ Statut joueurs",
      "📐 Comment ça marche ?"])
 
 with tab_s:
