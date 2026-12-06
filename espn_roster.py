@@ -98,7 +98,7 @@ def fetch_rosters(season=None):
             f"/seasons/{season}/segments/0/leagues/{league_id}")
     cookies = {"SWID": swid, "espn_s2": espn_s2}
 
-    r = requests.get(base, params={"view": ["mTeam", "mRoster", "mMatchup"]},
+    r = requests.get(base, params={"view": ["mTeam", "mRoster", "mMatchup", "mSettings"]},
                      cookies=cookies, headers=HEADERS, timeout=20, verify=verify_ssl)
     r.raise_for_status()
     data = r.json()
@@ -129,6 +129,7 @@ def fetch_rosters(season=None):
                 }
 
     schedule = _parse_schedule(data, teams_by_id)
+    schedule["standings"] = _parse_standings(data)
     return owned, int(config.get("ESPN_TEAM_ID", "0")), schedule
 
 
@@ -160,6 +161,45 @@ def _team_cat_results(side):
             out[cat] = {"value": _finite(info.get("score")),
                         "result": info.get("result")}
     return out
+
+
+def _parse_standings(data):
+    """Classement officiel de la ligue tel qu'ESPN le calcule.
+
+    Retourne {'playoff_team_count', 'scoring_type', 'teams': [ {team_id, name,
+    abbrev, logo, wins, losses, ties, percentage, points_for, points_against,
+    games_back, streak_length, streak_type, playoff_seed, final_rank} ]}.
+    Lecture défensive : tout champ absent reste None.
+    """
+    settings = data.get("settings") or {}
+    out_teams = []
+    for team in data.get("teams", []):
+        rec = (team.get("record") or {}).get("overall") or {}
+        out_teams.append({
+            "team_id": str(team.get("id")),
+            "name": team.get("name") or f"{team.get('location', '')} "
+                                         f"{team.get('nickname', '')}".strip(),
+            "abbrev": team.get("abbrev"),
+            "logo": team.get("logo"),
+            "wins": rec.get("wins"),
+            "losses": rec.get("losses"),
+            "ties": rec.get("ties"),
+            "percentage": _finite(rec.get("percentage")),
+            "points_for": _finite(rec.get("pointsFor")),
+            "points_against": _finite(rec.get("pointsAgainst")),
+            "games_back": _finite(rec.get("gamesBack")),
+            "streak_length": rec.get("streakLength"),
+            "streak_type": rec.get("streakType"),
+            "playoff_seed": team.get("playoffSeed"),
+            "final_rank": team.get("rankCalculatedFinal"),
+        })
+    return {
+        "playoff_team_count": (settings.get("scheduleSettings") or {})
+                              .get("playoffTeamCount"),
+        "scoring_type": (settings.get("scoringSettings") or {})
+                        .get("scoringType"),
+        "teams": out_teams,
+    }
 
 
 def _parse_schedule(data, teams_by_id):

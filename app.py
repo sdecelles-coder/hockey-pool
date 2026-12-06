@@ -1269,8 +1269,9 @@ def render_fa_tab():
 # ----------------------------------------------------------------------
 # Onglets
 # ----------------------------------------------------------------------
-tab_s, tab_g, tab_d, tab_c, tab_fa, tab_cls, tab_ret, tab_aide = st.tabs(
+tab_s, tab_g, tab_d, tab_c, tab_pool, tab_fa, tab_cls, tab_ret, tab_aide = st.tabs(
     ["⚡ Patineurs", "🥅 Gardiens", "🎯 Repêchage et Settings", "🥊 Pool STM",
+     "🥇 Classement pool",
      "🔍 Meilleurs joueurs disponibles (ESPN)", "🏆 Classements LNH", "🛠️ Statut joueurs",
      "📐 Comment ça marche ?"])
 
@@ -2530,6 +2531,147 @@ def render_standings_tab():
 
 with tab_cls:
     render_standings_tab()
+
+
+# ----------------------------------------------------------------------
+# Onglet Classement pool — classement de la ligue ESPN
+# ----------------------------------------------------------------------
+_STREAK_LBL = {"WIN": "V", "LOSS": "D", "TIE": "N"}
+
+
+def _pool_category_records(sched):
+    """Bilan V-D-N par catégorie et par équipe, semaines TERMINÉES seulement.
+
+    Dérivé des résultats H2H réels (schedule['results']) : pour chaque période
+    antérieure à la période courante, chaque catégorie gagnée/perdue/nulle.
+    Retourne {team_id: {'cats': {cat: [v, d, n]}, 'matchups': [v, d, n]}}.
+    """
+    cur = sched.get("current_period") or 0
+    out = {}
+    for pkey, pr in (sched.get("results") or {}).items():
+        try:
+            if int(pkey) >= int(cur):
+                continue
+        except (TypeError, ValueError):
+            continue
+        for tid, cats in (pr.get("teams") or {}).items():
+            if not cats:
+                continue
+            rec = out.setdefault(str(tid), {"cats": {}, "matchups": [0, 0, 0]})
+            won = lost = 0
+            for cat, info in cats.items():
+                res = (info or {}).get("result")
+                idx = {"WIN": 0, "LOSS": 1, "TIE": 2}.get(res)
+                if idx is None:
+                    continue
+                rec["cats"].setdefault(cat, [0, 0, 0])[idx] += 1
+                won += idx == 0
+                lost += idx == 1
+            rec["matchups"][0 if won > lost else 1 if lost > won else 2] += 1
+    return out
+
+
+def render_pool_standings_tab():
+    st.markdown("### 🥇 Classement du pool (ESPN)")
+    sched = espn_db.get("schedule") or {}
+    standings = sched.get("standings") or {}
+    teams = standings.get("teams") or []
+    my_id = str(espn_db.get("my_team_id", ""))
+    if not teams:
+        st.info("Classement ESPN pas encore disponible : il sera récupéré à la "
+                "prochaine mise à jour du pool (bouton de la barre latérale ou "
+                "réouverture de l'app).")
+        return
+
+    playoff_cut = standings.get("playoff_team_count")
+    rows = []
+    for t in teams:
+        streak = ""
+        if t.get("streak_length") and t.get("streak_type") in _STREAK_LBL:
+            streak = f"{_STREAK_LBL[t['streak_type']]}{t['streak_length']}"
+        rows.append({
+            "_mine": t.get("team_id") == my_id,
+            "_seed": t.get("playoff_seed"),
+            "Logo": t.get("logo"),
+            "Équipe": (t.get("name") or "") + (" ★" if t.get("team_id") == my_id else ""),
+            "V": t.get("wins"),
+            "D": t.get("losses"),
+            "N": t.get("ties"),
+            "%": t.get("percentage"),
+            "Retard": t.get("games_back"),
+            "Série": streak,
+        })
+    df = pd.DataFrame(rows)
+    # Rang ESPN (playoffSeed) ; à défaut, tri par % de victoires.
+    if df["_seed"].notna().all() and (df["_seed"] > 0).all():
+        df = df.sort_values("_seed")
+    else:
+        df = df.sort_values(["%", "V"], ascending=False, na_position="last")
+    df = df.reset_index(drop=True)
+    df.insert(0, "Rang", range(1, len(df) + 1))
+
+    def _hl(row):
+        if row["_mine"]:
+            return [f"background-color: {COLOR_MINE}"] * len(row)
+        if playoff_cut and row["Rang"] <= playoff_cut:
+            return ["background-color: rgba(46, 160, 67, 0.15)"] * len(row)
+        return [""] * len(row)
+
+    shown = ["Rang", "Logo", "Équipe", "V", "D", "N", "%", "Retard", "Série"]
+    styled = df.style.apply(_hl, axis=1).format(
+        {"%": lambda v: f"{v:.3f}" if pd.notna(v) else "—",
+         "Retard": lambda v: f"{v:g}" if pd.notna(v) else "—"})
+    st.dataframe(styled, hide_index=True, width="stretch",
+                 height=38 + 35 * len(df), column_order=shown,
+                 column_config={
+                     "Logo": st.column_config.ImageColumn("", width="small"),
+                     "Rang": st.column_config.NumberColumn("#", width="small"),
+                 })
+    cap = "Classement officiel ESPN (V-D-N tel que compté par la ligue)."
+    if playoff_cut:
+        cap += f" En vert : les {playoff_cut} places de séries."
+    cap += " En bleu : mon équipe."
+    if espn_db.get("updated_at"):
+        cap += f" Mis à jour {fmt_age(espn_db['updated_at'])}."
+    st.caption(cap)
+
+    # --- Bilan par catégorie --------------------------------------------
+    recs = _pool_category_records(sched)
+    if not recs:
+        return
+    st.markdown("#### 📊 Bilan par catégorie (semaines terminées)")
+    cat_order = [c for c, _ in de.SKATER_CATS + de.GOALIE_CATS]
+    names = {t.get("team_id"): t.get("name") for t in teams}
+    crow = []
+    for tid, rec in recs.items():
+        tot = [sum(v[i] for v in rec["cats"].values()) for i in range(3)]
+        m = rec["matchups"]
+        row = {
+            "_mine": tid == my_id,
+            "Équipe": (names.get(tid) or tid) + (" ★" if tid == my_id else ""),
+            "Matchups": f"{m[0]}-{m[1]}-{m[2]}",
+            "Catégories": f"{tot[0]}-{tot[1]}-{tot[2]}",
+            "_cat_w": tot[0],
+        }
+        for c in cat_order:
+            v = rec["cats"].get(c)
+            row[c] = f"{v[0]}-{v[1]}-{v[2]}" if v else "—"
+        crow.append(row)
+    cdf = pd.DataFrame(crow).sort_values("_cat_w", ascending=False)
+    cshown = ["Équipe", "Matchups", "Catégories"] + cat_order
+    st.dataframe(
+        cdf.style.apply(lambda r: [f"background-color: {COLOR_MINE}"
+                                   if r["_mine"] else ""] * len(r), axis=1),
+        hide_index=True, width="stretch", height=38 + 35 * len(cdf),
+        column_order=cshown)
+    st.caption("V-D-N par catégorie, recalculé à partir des résultats H2H "
+               "réels des semaines terminées (semaine en cours exclue). "
+               "« Matchups » : semaines gagnées/perdues/nulles selon le "
+               "nombre de catégories remportées.")
+
+
+with tab_pool:
+    render_pool_standings_tab()
 
 
 # ----------------------------------------------------------------------
