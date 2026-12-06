@@ -433,6 +433,11 @@ if MANUAL_ALIAS:
 
 RETIRED_IDS = {pid for pid, e in _STATUS.items() if e.get("status") == "retired"}
 ROOKIE_IDS = {pid for pid, e in _STATUS.items() if e.get("status") == "rookie"}
+# Une recrue qui a joué au moins un match NHL cette saison n'est plus
+# « NOUVEAU » : elle redevient un joueur actif (le statut manuel ne sert plus
+# qu'à l'injecter tant qu'elle est absente des stats).
+_PLAYED_IDS = {str(p.get("playerId")) for p in players if (p.get("gp") or 0) > 0}
+NEW_IDS = ROOKIE_IDS - _PLAYED_IDS
 
 
 def _contract_by_id(player_id):
@@ -469,13 +474,13 @@ def statut_for(player_id):
     pid = str(player_id)
     if pid in RETIRED_IDS:
         return "RET"
-    if pid in ROOKIE_IDS:
+    if pid in NEW_IDS:
         return "NOUVEAU"
     return "actif"
 
 
 def is_new(player_id):
-    return str(player_id) in ROOKIE_IDS
+    return str(player_id) in NEW_IDS
 
 
 def is_retired(player_id):
