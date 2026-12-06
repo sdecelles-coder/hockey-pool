@@ -808,6 +808,9 @@ def apply_sort(view, key_prefix, display_cols, default_col):
     return view
 
 
+_CONTRACT_COLS = ("Bonus jeun.", "Signing", "Expiry", "Clauses")
+
+
 def render_tab(player_type, key_prefix, sort_col, display_cols):
     df = build_df(player_type)
 
@@ -890,7 +893,8 @@ def render_tab(player_type, key_prefix, sort_col, display_cols):
     fmt = {"Cap Hit": lambda v: f"${v:,.0f}" if v else "—"}
     if "Âge" in display_cols:
         fmt["Âge"] = _int
-    for col in ("G", "A", "Pts", "+/-", "PIM", "PPP", "SOG", "HIT"):
+    for col in ("GP", "G", "A", "Pts", "+/-", "PIM", "PPP", "SOG", "HIT",
+                "V", "D", "DPr", "BL"):
         if col in display_cols:
             fmt[col] = _int
     for col in ("Valeur", "Valeur/$M", "Bonus jeun."):
@@ -900,10 +904,16 @@ def render_tab(player_type, key_prefix, sort_col, display_cols):
               .apply(row_style, axis=1)
               .format(fmt))
 
+    show_contract = st.toggle(
+        "Afficher Bonus jeun., Signing, Expiry et Clauses", value=True,
+        key=f"{key_prefix}_show_contract")
+    shown_cols = [c for c in display_cols
+                  if show_contract or c not in _CONTRACT_COLS]
+
     st.dataframe(
         styled, hide_index=True, width="stretch",
         height=1090,
-        column_order=display_cols,
+        column_order=shown_cols,
         column_config={"_mine": None, "_owned": None, "_target": None,
                        "_new": None, "_retired": None},
     )
@@ -1109,9 +1119,10 @@ def render_fa_tab():
 # ----------------------------------------------------------------------
 # Onglets
 # ----------------------------------------------------------------------
-tab_s, tab_g, tab_d, tab_c, tab_fa, tab_ret, tab_aide = st.tabs(
+tab_s, tab_g, tab_d, tab_c, tab_fa, tab_cls, tab_ret, tab_aide = st.tabs(
     ["⚡ Patineurs", "🥅 Gardiens", "🎯 Repêchage et Settings", "🥊 Pool STM",
-     "🔍 Agents libres & Prospects", "🛠️ Statut joueurs", "📐 Comment ça marche ?"])
+     "🔍 Agents libres & Prospects", "🏆 Classements LNH", "🛠️ Statut joueurs",
+     "📐 Comment ça marche ?"])
 
 with tab_s:
     render_tab(
@@ -1809,7 +1820,8 @@ def render_my_espn_team():
                     "Valeur/$M": st.column_config.NumberColumn(
                         "Valeur/$M", format="%.2f"),
                 }
-                for col in ("G", "A", "Pts", "+/-", "PIM", "PPP", "SOG", "HIT"):
+                for col in ("GP", "G", "A", "Pts", "+/-", "PIM", "PPP", "SOG", "HIT",
+                "V", "D", "DPr", "BL"):
                     if col in stat_cols:
                         cfg[col] = st.column_config.NumberColumn(col, format="%d")
                 return cfg
@@ -2231,6 +2243,143 @@ with tab_c:
 
 with tab_fa:
     render_fa_tab()
+
+
+# ----------------------------------------------------------------------
+# Onglet Classements LNH — API publique api-web.nhle.com
+# ----------------------------------------------------------------------
+STANDINGS_URL = "https://api-web.nhle.com/v1/standings/now"
+_DIV_FR = {"Atlantic": "Atlantique", "Metropolitan": "Métropolitaine",
+           "Central": "Centrale", "Pacific": "Pacifique"}
+_CONF_FR = {"Eastern": "Est", "Western": "Ouest"}
+_CONF_DIVS = {"Eastern": ["Atlantic", "Metropolitan"],
+              "Western": ["Central", "Pacific"]}
+
+
+@st.cache_data(ttl=1800, show_spinner="Chargement des classements LNH…")
+def fetch_nhl_standings():
+    import requests
+    r = requests.get(STANDINGS_URL, timeout=15)
+    r.raise_for_status()
+    rows = []
+    for t in r.json().get("standings", []):
+        name = t.get("teamName", {})
+        gp = t.get("gamesPlayed", 0)
+        streak = f"{t.get('streakCode', '')}{t.get('streakCount', '')}"
+        rows.append({
+            "Logo": t.get("teamLogo"),
+            "Équipe": (f"{t['clinchIndicator']} - " if t.get("clinchIndicator") else "")
+                      + (name.get("fr") or name.get("default", "")),
+            "Abr.": t.get("teamAbbrev", {}).get("default", ""),
+            "PJ": gp,
+            "V": t.get("wins", 0),
+            "D": t.get("losses", 0),
+            "DP": t.get("otLosses", 0),
+            "PTS": t.get("points", 0),
+            "%PTS": t.get("pointPctg", 0.0),
+            "VR": t.get("regulationWins", 0),
+            "VRP": t.get("regulationPlusOtWins", 0),
+            "BP": t.get("goalFor", 0),
+            "BC": t.get("goalAgainst", 0),
+            "DIFF": t.get("goalDifferential", 0),
+            "Domicile": f"{t.get('homeWins', 0)}-{t.get('homeLosses', 0)}-{t.get('homeOtLosses', 0)}",
+            "Étranger": f"{t.get('roadWins', 0)}-{t.get('roadLosses', 0)}-{t.get('roadOtLosses', 0)}",
+            "10 derniers": f"{t.get('l10Wins', 0)}-{t.get('l10Losses', 0)}-{t.get('l10OtLosses', 0)}",
+            "Séquence": streak,
+            "_conf": t.get("conferenceName", ""),
+            "_div": t.get("divisionName", ""),
+            "_conf_seq": t.get("conferenceSequence", 99),
+            "_div_seq": t.get("divisionSequence", 99),
+            "_lg_seq": t.get("leagueSequence", 99),
+            "_wc_seq": t.get("wildcardSequence", 0),
+        })
+    date = (r.json().get("standings") or [{}])[0].get("date", "")
+    return pd.DataFrame(rows), date
+
+
+_STANDINGS_COLS = ["Rang", "Logo", "Équipe", "PJ", "V", "D", "DP", "PTS", "%PTS",
+                   "VR", "VRP", "BP", "BC", "DIFF", "Domicile", "Étranger",
+                   "10 derniers", "Séquence"]
+
+
+def _show_standings(df, rank_col, playoff_cut=None):
+    """Affiche un tableau de classement trié par `rank_col`.
+    `playoff_cut` : nb d'équipes en position de séries (surlignées)."""
+    view = df.sort_values(rank_col).reset_index(drop=True)
+    view.insert(0, "Rang", range(1, len(view) + 1))
+    view = view[_STANDINGS_COLS]
+
+    def _hl(row):
+        if playoff_cut and row["Rang"] <= playoff_cut:
+            return ["background-color: rgba(46, 160, 67, 0.15)"] * len(row)
+        return [""] * len(row)
+
+    styled = view.style.apply(_hl, axis=1).format({"%PTS": "{:.3f}", "DIFF": "{:+d}"})
+    st.dataframe(
+        styled, hide_index=True, width="stretch",
+        height=38 + 35 * len(view),
+        column_config={
+            "Logo": st.column_config.ImageColumn("", width="small"),
+            "Rang": st.column_config.NumberColumn("#", width="small"),
+        },
+    )
+
+
+def render_standings_tab():
+    st.markdown("### 🏆 Classements de la LNH")
+    try:
+        df, date = fetch_nhl_standings()
+    except Exception as e:
+        st.error(f"Impossible de récupérer les classements LNH : {e}")
+        return
+    if df.empty:
+        st.info("Aucun classement disponible pour le moment.")
+        return
+
+    c1, c2 = st.columns([4, 1])
+    view = c1.radio(
+        "Vue", ["Section (division)", "Quatrième as (wild card)", "Conférence", "Ligue"],
+        horizontal=True, key="standings_view", label_visibility="collapsed")
+    if c2.button("🔄 Rafraîchir", key="standings_refresh"):
+        fetch_nhl_standings.clear()
+        st.rerun()
+
+    if view.startswith("Section"):
+        for conf, divs in _CONF_DIVS.items():
+            st.markdown(f"#### Conférence de l'{_CONF_FR[conf]}")
+            for div in divs:
+                st.markdown(f"**Section {_DIV_FR[div]}**")
+                _show_standings(df[df["_div"] == div], "_div_seq", playoff_cut=3)
+    elif view.startswith("Quatrième"):
+        for conf, divs in _CONF_DIVS.items():
+            st.markdown(f"#### Conférence de l'{_CONF_FR[conf]}")
+            cdf = df[df["_conf"] == conf]
+            for div in divs:
+                st.markdown(f"**Section {_DIV_FR[div]}** — top 3")
+                top = cdf[(cdf["_div"] == div) & (cdf["_div_seq"] <= 3)]
+                _show_standings(top, "_div_seq", playoff_cut=3)
+            st.markdown("**Quatrièmes as**")
+            wc = cdf[cdf["_wc_seq"] > 0]
+            _show_standings(wc, "_wc_seq", playoff_cut=2)
+    elif view == "Conférence":
+        for conf in _CONF_DIVS:
+            st.markdown(f"#### Conférence de l'{_CONF_FR[conf]}")
+            _show_standings(df[df["_conf"] == conf], "_conf_seq")
+    else:
+        _show_standings(df, "_lg_seq")
+
+    st.caption(
+        f"Source : api-web.nhle.com — classement du {date} (cache 30 min). "
+        "PJ = parties jouées · DP = défaites en prolongation/tirs · %PTS = % de points · "
+        "VR = victoires en temps réglementaire · VRP = VR + prolongation · "
+        "BP/BC = buts pour/contre · Indicateurs : x = séries, y = section, "
+        "p = trophée Presidents, z = conférence, e = éliminé. "
+        "Zone verte = position de séries."
+    )
+
+
+with tab_cls:
+    render_standings_tab()
 
 
 # ----------------------------------------------------------------------
