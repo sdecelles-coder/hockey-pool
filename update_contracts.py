@@ -424,8 +424,13 @@ def update_contracts(progress_cb=None, with_profile_fallback=True):
     profile_added = 0
     profile_failed = []
     if with_profile_fallback:
-        profile_added, profile_failed = _fill_missing_from_profiles(
-            parsed_by_id, progress_cb)
+        try:
+            profile_added, profile_failed = _fill_missing_from_profiles(
+                parsed_by_id, progress_cb)
+        finally:
+            # Les fiches rouvrent Chromium : le fermer, sinon le driver
+            # Playwright plante (EPIPE) à la sortie de Python.
+            _close_browser_fetcher()
 
     save_cache(parsed_by_id)
     return {
@@ -462,21 +467,24 @@ def update_contracts_for(player_ids, progress_cb=None):
                  for p in _load_stats_players()}
         now = datetime.now(timezone.utc).isoformat()
         still_missing = []
-        for pid in not_found:
-            slug, name = slugs.get(pid, (None, None))
-            rec = None
-            if slug:
-                try:
-                    rec = fetch_contract_from_profile(slug, pid, name=name)
-                except Exception:
-                    rec = None
-                time.sleep(PROFILE_DELAY)
-            if rec:
-                rec["scraped_at"] = now
-                cache[pid] = rec
-                profile_added += 1
-            else:
-                still_missing.append(pid)
+        try:
+            for pid in not_found:
+                slug, name = slugs.get(pid, (None, None))
+                rec = None
+                if slug:
+                    try:
+                        rec = fetch_contract_from_profile(slug, pid, name=name)
+                    except Exception:
+                        rec = None
+                    time.sleep(PROFILE_DELAY)
+                if rec:
+                    rec["scraped_at"] = now
+                    cache[pid] = rec
+                    profile_added += 1
+                else:
+                    still_missing.append(pid)
+        finally:
+            _close_browser_fetcher()
         not_found = still_missing
 
     save_cache(cache)

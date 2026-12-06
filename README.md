@@ -97,7 +97,18 @@ Sans `.env`, l'app fonctionne quand même, mais les fonctions liées au pool
 ## Mettre à jour les données
 
 - **Stats NHL** : `python update_stats.py` (ou via une tâche planifiée quotidienne).
-- **Contrats** : bouton **🔄 Contrats** dans l'app.
+- **Contrats** : **en local seulement** (PuckPedia bloque les IP de Streamlit Cloud
+  et de GitHub Actions). Double-cliquer sur `refresh_contracts.cmd` à la racine du
+  projet, ou en ligne de commande :
+
+  ```bash
+  python refresh_contracts.py            # télécharge + commit + push
+  python refresh_contracts.py --no-push  # télécharge + commit, sans push
+  python refresh_contracts.py --dry-run  # télécharge seulement (aucun git)
+  ```
+
+  Le script réécrit `nhl_contracts.json`, le commite et le pousse ; Streamlit Cloud
+  récupère la nouvelle version au redéploiement.
 - **Rosters du pool** : bouton **🏒 Pool** dans l'app.
 
 ## Saisons (archives + sélecteur)
