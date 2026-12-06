@@ -933,8 +933,178 @@ def render_tab(player_type, key_prefix, sort_col, display_cols):
 # ----------------------------------------------------------------------
 # Onglet Agents libres & Prospects
 # ----------------------------------------------------------------------
+_FA_RATE_CATS = {"GAA", "SV%"}   # déjà des moyennes : jamais divisées par GP
+
+
+def fa_category_leaders(ptype, min_gp=5, per_game=False, top_n=20,
+                        positions=None):
+    """Meilleurs joueurs DISPONIBLES dans la ligue ESPN, par catégorie du pool.
+
+    Disponible = présent dans les stats LNH, absent de tous les rosters ESPN du
+    pool (agent libre ou au ballottage) et non retraité.
+
+    Retourne (leaders, multi) :
+      - leaders : {cat: [ {player, value, rank}, ... ] }  (top_n par catégorie)
+      - multi   : liste de joueurs triée par nb de top-N (desc) puis par score
+                  (somme de top_n + 1 - rang sur chaque catégorie).
+    """
+    cats = de.SKATER_CATS if ptype == "skater" else de.GOALIE_CATS
+    pool = []
+    for p in players:
+        if p.get("type") != ptype or (p.get("gp") or 0) < min_gp:
+            continue
+        if positions and p.get("position") not in positions:
+            continue
+        if pool_for(p.get("name"))[0] is not None or is_retired(p.get("playerId")):
+            continue
+        pool.append(p)
+
+    leaders = {}
+    hits = {}   # playerId -> {"player", "cats": {cat: rank}, "score"}
+    for label, src in cats:
+        higher = de.CAT_DIRECTION.get(label, True)
+        vals = []
+        for p in pool:
+            v = p.get(src)
+            if v is None:
+                continue
+            v = float(v)
+            if per_game and label not in _FA_RATE_CATS:
+                v = v / max(p.get("gp") or 1, 1)
+            # Un total nul (ou +/- négatif) n'est pas un « bon » joueur dans la
+            # catégorie : on ne le classe pas, même s'il resterait de la place.
+            if label not in _FA_RATE_CATS and v <= 0:
+                continue
+            vals.append((v, p))
+        vals.sort(key=lambda t: t[0], reverse=higher)
+        top = []
+        for rank, (v, p) in enumerate(vals[:top_n], start=1):
+            top.append({"player": p, "value": v, "rank": rank})
+            h = hits.setdefault(str(p.get("playerId")),
+                                {"player": p, "cats": {}, "score": 0})
+            h["cats"][label] = rank
+            h["score"] += top_n + 1 - rank
+        leaders[label] = top
+
+    multi = sorted(hits.values(),
+                   key=lambda h: (len(h["cats"]), h["score"]), reverse=True)
+    return leaders, multi
+
+
+def render_fa_leaders():
+    """Section « Meilleurs joueurs disponibles » de l'onglet Agents libres."""
+    st.markdown("### 🆓 Meilleurs joueurs disponibles (ESPN)")
+    st.caption(
+        "Joueurs absents de tous les rosters du pool ESPN (agents libres ou au "
+        "ballottage), classés dans chaque catégorie du pool. Un joueur présent "
+        "dans le top de **plusieurs catégories** remonte en tête de la liste "
+        "« Multi-catégories »."
+    )
+    if not owned:
+        st.warning("Rosters ESPN non chargés : impossible de savoir qui est "
+                   "disponible. Lance la mise à jour du pool (barre latérale).")
+        return
+
+    with st.expander("⚙️ Filtres", expanded=True):
+        c1, c2, c3, c4, c5 = st.columns(5)
+        ptype_lbl = c1.radio("Type joueur", ["Patineurs", "Gardiens"],
+                             horizontal=True, key="fal_ptype")
+        ptype = "skater" if ptype_lbl == "Patineurs" else "goalie"
+        if ptype == "skater":
+            pos = c2.multiselect("Positions", ["C", "L", "R", "D"],
+                                 default=["C", "L", "R", "D"], key="fal_pos")
+        else:
+            pos = None
+            c2.caption("Gardiens : toutes positions")
+        max_gp = max([p.get("gp") or 0 for p in players
+                      if p.get("type") == ptype] or [1])
+        min_gp = c3.slider("GP minimum", 1, max(int(max_gp), 2),
+                           min(5, int(max_gp)), key=f"fal_min_gp_{ptype}")
+        base = c4.radio("Base", ["Totaux", "Par match"], horizontal=True,
+                        key="fal_base")
+        top_n = c5.slider("Top N par catégorie", 5, 50, 20, step=5,
+                          key="fal_top_n")
+
+    per_game = base == "Par match"
+    leaders, multi = fa_category_leaders(ptype, min_gp=min_gp,
+                                         per_game=per_game, top_n=top_n,
+                                         positions=pos)
+    cats = [lbl for lbl, _ in (de.SKATER_CATS if ptype == "skater"
+                               else de.GOALIE_CATS)]
+
+    def _fmt_val(cat, v):
+        if v is None:
+            return "—"
+        if cat == "GAA":
+            return f"{v:.2f}"
+        if cat == "SV%":
+            return f"{v:.3f}"
+        return f"{v:.2f}" if per_game else f"{int(v)}"
+
+    def _cat_raw(p, cat):
+        src = dict(de.SKATER_CATS + de.GOALIE_CATS)[cat]
+        return p.get(src)
+
+    # --- Multi-catégories -------------------------------------------------
+    st.markdown(f"#### ⭐ Multi-catégories (présents dans ≥ 2 top {top_n})")
+    rows = []
+    for h in multi:
+        if len(h["cats"]) < 2:
+            continue
+        p = h["player"]
+        row = {
+            "Nom": p.get("name"),
+            "NHL Team": p.get("team", ""),
+            "Pos": p.get("position", ""),
+            "Âge": p.get("age"),
+            "GP": p.get("gp") or 0,
+            f"Nb top {top_n}": len(h["cats"]),
+            "Score": h["score"],
+            "Catégories": ", ".join(f"{c} #{r}" for c, r in
+                                    sorted(h["cats"].items(),
+                                           key=lambda t: t[1])),
+        }
+        for c in cats:
+            row[c] = _fmt_val(c, _cat_raw(p, c))
+        rows.append(row)
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     height=min(600, 35 * len(rows) + 40))
+        st.caption(
+            f"{len(rows)} joueurs disponibles dans au moins 2 catégories. "
+            f"Score = somme de ({top_n} + 1 − rang) sur chaque catégorie "
+            "(départage à nombre de top égal). Valeurs des colonnes de "
+            "catégorie : totaux de la saison."
+        )
+    else:
+        st.info(f"Aucun joueur disponible n'est dans le top {top_n} de "
+                "plusieurs catégories avec ces filtres.")
+
+    # --- Par catégorie ---------------------------------------------------
+    st.markdown(f"#### 📊 Top {top_n} disponibles par catégorie"
+                + (" (par match)" if per_game else ""))
+    n_by_id = {str(h["player"].get("playerId")): len(h["cats"]) for h in multi}
+    for tab, cat in zip(st.tabs(cats), cats):
+        with tab:
+            top = leaders.get(cat) or []
+            if not top:
+                st.info("Aucun joueur disponible classé dans cette catégorie.")
+                continue
+            df_cat = pd.DataFrame([{
+                "Rang": t["rank"],
+                "Nom": t["player"].get("name"),
+                "NHL Team": t["player"].get("team", ""),
+                "Pos": t["player"].get("position", ""),
+                "GP": t["player"].get("gp") or 0,
+                cat: _fmt_val(cat, t["value"]),
+                f"Nb top {top_n}": n_by_id.get(str(t["player"].get("playerId")), 1),
+            } for t in top])
+            st.dataframe(df_cat, hide_index=True, width="stretch",
+                         height=min(740, 35 * len(df_cat) + 40))
+
+
 def render_fa_tab():
-    """Joueurs libres à surveiller + prospects (non possédés dans le pool)."""
+    """Meilleurs joueurs disponibles (ESPN) + prospects (non possédés)."""
 
     sk_sc = de.compute_scores(players_with_cap("skater"), "skater", min_gp=1,
                                youth_weight=0.15, ref_age=27)
@@ -1014,62 +1184,9 @@ def render_fa_tab():
                                     "_retired": None})
 
     # ------------------------------------------------------------------
-    # Section 1 : Agents libres
+    # Section 1 : Meilleurs joueurs disponibles sur ESPN
     # ------------------------------------------------------------------
-    st.markdown("### 🆓 Agents libres à surveiller")
-    st.caption(
-        "Joueurs dont le contrat expire en 2025-2026 ou 2026-2027, "
-        "non possédés dans le pool — triés par Valeur (z-scores pondérés)."
-    )
-
-    with st.expander("⚙️ Filtres", expanded=True):
-        fa1, fa2, fa3, fa4 = st.columns(4)
-        saison_opts = sorted(
-            {r["_expiry_year"] for r in rows_fa if r["_expiry_year"]}, reverse=True
-        )
-        default_saisons = [s for s in saison_opts if s in {"2025-2026", "2026-2027"}]
-        saisons = fa1.multiselect(
-            "Saison d'expiry", saison_opts, default=default_saisons, key="fa_saisons"
-        )
-        fa_statut = fa2.multiselect(
-            "Type FA", ["UFA", "RFA"], default=["UFA", "RFA"], key="fa_statut"
-        )
-        fa_ptype = fa3.selectbox(
-            "Type joueur", ["Tous", "Patineurs", "Gardiens"], key="fa_ptype"
-        )
-        fa_hide = fa4.checkbox("Masquer possédés", value=True, key="fa_hide")
-
-    mask = pd.Series(True, index=adf.index)
-    if saisons:
-        mask &= adf["_expiry_year"].isin(saisons)
-    if fa_statut:
-        mask &= adf["FA"].isin(fa_statut)
-    fa_df = adf[mask].copy()
-    if fa_hide:
-        fa_df = fa_df[~fa_df["_owned"]]
-    if fa_ptype == "Patineurs":
-        fa_df = fa_df[fa_df["_type"] == "skater"]
-    elif fa_ptype == "Gardiens":
-        fa_df = fa_df[fa_df["_type"] == "goalie"]
-    fa_df = fa_df.sort_values("Valeur", ascending=False, na_position="last")
-
-    if fa_ptype == "Gardiens":
-        fa_cols = ["Nom", "Statut", "NHL Team", "Pool Team", "Pos", "Âge", "GP",
-                   "Cap Hit", "FA", "Expiry", "Clauses", "Tier", "Valeur",
-                   "V", "Moy", "%Arr", "BL"]
-    elif fa_ptype == "Patineurs":
-        fa_cols = ["Nom", "Statut", "NHL Team", "Pool Team", "Pos", "Âge", "GP",
-                   "Cap Hit", "FA", "Expiry", "Clauses", "Tier", "Valeur",
-                   "G", "A", "Pts", "+/-", "PPP", "SOG"]
-    else:
-        fa_cols = ["Nom", "Statut", "NHL Team", "Pool Team", "Pos", "Âge", "GP",
-                   "Cap Hit", "FA", "Expiry", "Clauses", "Tier", "Valeur"]
-
-    _show(fa_df, fa_cols, height=min(700, max(150, 45 * len(fa_df) + 40)))
-    st.caption(
-        f"{len(fa_df)} agents libres "
-        f"— {int(fa_df['_owned'].sum()) if not fa_df.empty else 0} déjà possédés"
-    )
+    render_fa_leaders()
 
     st.divider()
 
