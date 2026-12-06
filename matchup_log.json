@@ -118,7 +118,7 @@
           "mattias samuelsson": {
             "name": "Mattias Samuelsson",
             "team": "mine",
-            "status": "OUT",
+            "status": "INJURY_RESERVE",
             "injured": true
           },
           "shayne gostisbehere": {
@@ -186,43 +186,43 @@
             "date": "2026-12-05"
           }
         ],
-        "last_snapshot": "2026-12-05",
+        "last_snapshot": "2026-12-06",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
-              "me": 105.0,
-              "opp": 87.0,
+              "me": 107.0,
+              "opp": 92.0,
               "winner": "mine"
             },
             "A": {
-              "me": 170.0,
-              "opp": 160.0,
+              "me": 177.0,
+              "opp": 164.0,
               "winner": "mine"
             },
             "+/-": {
-              "me": 147.0,
-              "opp": 4.0,
+              "me": 146.0,
+              "opp": 9.0,
               "winner": "mine"
             },
             "PIM": {
-              "me": 189.0,
-              "opp": 202.0,
+              "me": 191.0,
+              "opp": 206.0,
               "winner": "opp"
             },
             "PPP": {
-              "me": 80.0,
-              "opp": 97.0,
+              "me": 83.0,
+              "opp": 100.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 742.0,
-              "opp": 609.0,
+              "me": 762.0,
+              "opp": 633.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 276.0,
-              "opp": 389.0,
+              "me": 285.0,
+              "opp": 399.0,
               "winner": "opp"
             },
             "W": {
@@ -236,12 +236,12 @@
               "winner": "tie"
             },
             "GAA": {
-              "me": 2.34,
+              "me": 2.357,
               "opp": 2.198,
               "winner": "opp"
             },
             "SV%": {
-              "me": 0.9108,
+              "me": 0.9092,
               "opp": 0.9049,
               "winner": "mine"
             }
@@ -257,7 +257,7 @@
               "result": "TIE"
             },
             "PPP": {
-              "me": 4.0,
+              "me": 7.0,
               "result": "LOSS"
             },
             "SO": {
@@ -265,40 +265,40 @@
               "result": "WIN"
             },
             "GAA": {
-              "me": 1.34705332,
+              "me": 1.76916596,
               "result": "WIN"
             },
             "SV%": {
-              "me": 0.94202899,
+              "me": 0.91764706,
               "result": "WIN"
             },
             "G": {
-              "me": 9.0,
-              "result": "WIN"
+              "me": 11.0,
+              "result": "LOSS"
             },
             "A": {
-              "me": 11.0,
+              "me": 18.0,
               "result": "WIN"
             },
             "+/-": {
-              "me": 16.0,
+              "me": 15.0,
               "result": "WIN"
             },
             "PIM": {
-              "me": 6.0,
+              "me": 8.0,
               "result": "LOSS"
             },
             "SOG": {
-              "me": 63.0,
+              "me": 83.0,
               "result": "WIN"
             },
             "HIT": {
-              "me": 12.0,
+              "me": 21.0,
               "result": "LOSS"
             }
           },
-          "my_wins": 7,
-          "opp_wins": 3,
+          "my_wins": 6,
+          "opp_wins": 4,
           "ties": 1,
           "winner": "mine"
         }
@@ -1531,5 +1531,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-05T17:55:48.588006+00:00"
+  "updated_at": "2026-12-06T17:50:09.830134+00:00"
 }
