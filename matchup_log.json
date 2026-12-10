@@ -165,49 +165,49 @@
           }
         },
         "injury_events": [],
-        "last_snapshot": "2026-12-08",
+        "last_snapshot": "2026-12-10",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
-              "me": 106.0,
-              "opp": 102.0,
+              "me": 107.0,
+              "opp": 104.0,
               "winner": "mine"
             },
             "A": {
-              "me": 190.0,
-              "opp": 195.0,
+              "me": 195.0,
+              "opp": 202.0,
               "winner": "opp"
             },
             "+/-": {
-              "me": 119.0,
-              "opp": -1.0,
+              "me": 115.0,
+              "opp": -8.0,
               "winner": "mine"
             },
             "PIM": {
-              "me": 172.0,
-              "opp": 178.0,
+              "me": 174.0,
+              "opp": 182.0,
               "winner": "opp"
             },
             "PPP": {
-              "me": 93.0,
-              "opp": 109.0,
+              "me": 96.0,
+              "opp": 114.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 790.0,
-              "opp": 738.0,
+              "me": 806.0,
+              "opp": 754.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 257.0,
-              "opp": 241.0,
+              "me": 263.0,
+              "opp": 247.0,
               "winner": "mine"
             },
             "W": {
-              "me": 25.0,
+              "me": 26.0,
               "opp": 25.0,
-              "winner": "tie"
+              "winner": "mine"
             },
             "SO": {
               "me": 3.0,
@@ -215,28 +215,28 @@
               "winner": "mine"
             },
             "GAA": {
-              "me": 2.344,
+              "me": 2.336,
               "opp": 2.361,
               "winner": "mine"
             },
             "SV%": {
-              "me": 0.9091,
+              "me": 0.9106,
               "opp": 0.9153,
               "winner": "opp"
             }
           },
-          "my_wins": 6,
+          "my_wins": 7,
           "opp_wins": 4,
           "predicted_winner": "mine"
         },
         "actual_live": {
           "cats": {
             "W": {
-              "me": 0.0,
-              "result": "LOSS"
+              "me": 1.0,
+              "result": "TIE"
             },
             "PPP": {
-              "me": 0.0,
+              "me": 3.0,
               "result": "LOSS"
             },
             "SO": {
@@ -244,41 +244,41 @@
               "result": "TIE"
             },
             "GAA": {
-              "me": 1.84615385,
+              "me": 1.92,
               "result": "LOSS"
             },
             "SV%": {
-              "me": 0.9047619,
+              "me": 0.93939394,
               "result": "LOSS"
             },
             "G": {
-              "me": 0.0,
+              "me": 1.0,
               "result": "LOSS"
             },
             "A": {
-              "me": 0.0,
+              "me": 5.0,
               "result": "LOSS"
             },
             "+/-": {
-              "me": -3.0,
+              "me": -7.0,
               "result": "LOSS"
             },
             "PIM": {
-              "me": 0.0,
+              "me": 2.0,
               "result": "LOSS"
             },
             "SOG": {
-              "me": 4.0,
+              "me": 20.0,
               "result": "TIE"
             },
             "HIT": {
-              "me": 1.0,
+              "me": 7.0,
               "result": "LOSS"
             }
           },
           "my_wins": 0,
-          "opp_wins": 9,
-          "ties": 2,
+          "opp_wins": 8,
+          "ties": 3,
           "winner": "opp"
         }
       },
@@ -1647,5 +1647,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-08T21:19:19.790463+00:00"
+  "updated_at": "2026-12-10T00:01:46.250449+00:00"
 }
