@@ -88,8 +88,8 @@
           "kirill kaprizov": {
             "name": "Kirill Kaprizov",
             "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
+            "status": "INJURY_RESERVE",
+            "injured": true
           },
           "clayton keller": {
             "name": "Clayton Keller",
@@ -164,50 +164,58 @@
             "injured": false
           }
         },
-        "injury_events": [],
-        "last_snapshot": "2026-12-12",
+        "injury_events": [
+          {
+            "name": "Kirill Kaprizov",
+            "team": "opp",
+            "from": "ACTIVE",
+            "to": "INJURY_RESERVE",
+            "date": "2026-12-13"
+          }
+        ],
+        "last_snapshot": "2026-12-13",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
-              "me": 107.0,
-              "opp": 111.0,
+              "me": 109.0,
+              "opp": 113.0,
               "winner": "opp"
             },
             "A": {
-              "me": 197.0,
-              "opp": 208.0,
+              "me": 204.0,
+              "opp": 213.0,
               "winner": "opp"
             },
             "+/-": {
               "me": 110.0,
-              "opp": -2.0,
+              "opp": -1.0,
               "winner": "mine"
             },
             "PIM": {
               "me": 182.0,
-              "opp": 190.0,
+              "opp": 192.0,
               "winner": "opp"
             },
             "PPP": {
-              "me": 96.0,
-              "opp": 120.0,
+              "me": 102.0,
+              "opp": 121.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 827.0,
-              "opp": 778.0,
+              "me": 846.0,
+              "opp": 786.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 267.0,
-              "opp": 253.0,
+              "me": 268.0,
+              "opp": 258.0,
               "winner": "mine"
             },
             "W": {
               "me": 26.0,
-              "opp": 26.0,
-              "winner": "tie"
+              "opp": 27.0,
+              "winner": "opp"
             },
             "SO": {
               "me": 3.0,
@@ -215,17 +223,17 @@
               "winner": "mine"
             },
             "GAA": {
-              "me": 2.367,
-              "opp": 2.344,
-              "winner": "opp"
+              "me": 2.334,
+              "opp": 2.361,
+              "winner": "mine"
             },
             "SV%": {
-              "me": 0.9095,
-              "opp": 0.9157,
+              "me": 0.9104,
+              "opp": 0.9143,
               "winner": "opp"
             }
           },
-          "my_wins": 4,
+          "my_wins": 5,
           "opp_wins": 6,
           "predicted_winner": "opp"
         },
@@ -236,7 +244,7 @@
               "result": "LOSS"
             },
             "PPP": {
-              "me": 3.0,
+              "me": 8.0,
               "result": "LOSS"
             },
             "SO": {
@@ -252,11 +260,11 @@
               "result": "LOSS"
             },
             "G": {
-              "me": 1.0,
+              "me": 3.0,
               "result": "LOSS"
             },
             "A": {
-              "me": 7.0,
+              "me": 13.0,
               "result": "LOSS"
             },
             "+/-": {
@@ -268,16 +276,16 @@
               "result": "LOSS"
             },
             "SOG": {
-              "me": 41.0,
-              "result": "LOSS"
+              "me": 54.0,
+              "result": "WIN"
             },
             "HIT": {
               "me": 11.0,
               "result": "LOSS"
             }
           },
-          "my_wins": 0,
-          "opp_wins": 10,
+          "my_wins": 1,
+          "opp_wins": 9,
           "ties": 1,
           "winner": "opp"
         }
@@ -1647,5 +1655,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-12T02:24:40.685297+00:00"
+  "updated_at": "2026-12-13T01:06:39.286022+00:00"
 }
