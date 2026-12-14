@@ -10,8 +10,8 @@
           "matthew tkachuk": {
             "name": "Matthew Tkachuk",
             "team": "mine",
-            "status": "ACTIVE",
-            "injured": false
+            "status": "DAY_TO_DAY",
+            "injured": true
           },
           "matt boldy": {
             "name": "Matt Boldy",
@@ -171,45 +171,52 @@
             "from": "ACTIVE",
             "to": "INJURY_RESERVE",
             "date": "2026-12-13"
+          },
+          {
+            "name": "Matthew Tkachuk",
+            "team": "mine",
+            "from": "ACTIVE",
+            "to": "DAY_TO_DAY",
+            "date": "2026-12-14"
           }
         ],
-        "last_snapshot": "2026-12-13",
+        "last_snapshot": "2026-12-14",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
-              "me": 109.0,
-              "opp": 113.0,
+              "me": 112.0,
+              "opp": 114.0,
               "winner": "opp"
             },
             "A": {
-              "me": 204.0,
-              "opp": 213.0,
+              "me": 206.0,
+              "opp": 218.0,
               "winner": "opp"
             },
             "+/-": {
-              "me": 110.0,
-              "opp": -1.0,
+              "me": 115.0,
+              "opp": 2.0,
               "winner": "mine"
             },
             "PIM": {
-              "me": 182.0,
-              "opp": 192.0,
+              "me": 190.0,
+              "opp": 194.0,
               "winner": "opp"
             },
             "PPP": {
-              "me": 102.0,
-              "opp": 121.0,
+              "me": 103.0,
+              "opp": 122.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 846.0,
-              "opp": 786.0,
+              "me": 873.0,
+              "opp": 795.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 268.0,
-              "opp": 258.0,
+              "me": 275.0,
+              "opp": 265.0,
               "winner": "mine"
             },
             "W": {
@@ -223,18 +230,18 @@
               "winner": "mine"
             },
             "GAA": {
-              "me": 2.334,
+              "me": 2.439,
               "opp": 2.361,
-              "winner": "mine"
+              "winner": "opp"
             },
             "SV%": {
-              "me": 0.9104,
+              "me": 0.9075,
               "opp": 0.9143,
               "winner": "opp"
             }
           },
-          "my_wins": 5,
-          "opp_wins": 6,
+          "my_wins": 4,
+          "opp_wins": 7,
           "predicted_winner": "opp"
         },
         "actual_live": {
@@ -244,7 +251,7 @@
               "result": "LOSS"
             },
             "PPP": {
-              "me": 8.0,
+              "me": 10.0,
               "result": "LOSS"
             },
             "SO": {
@@ -252,41 +259,41 @@
               "result": "TIE"
             },
             "GAA": {
-              "me": 2.47320692,
+              "me": 3.01704069,
               "result": "LOSS"
             },
             "SV%": {
-              "me": 0.91596639,
+              "me": 0.89655172,
               "result": "LOSS"
             },
             "G": {
-              "me": 3.0,
+              "me": 6.0,
               "result": "LOSS"
             },
             "A": {
-              "me": 13.0,
+              "me": 16.0,
               "result": "LOSS"
             },
             "+/-": {
-              "me": -12.0,
+              "me": -8.0,
               "result": "LOSS"
             },
             "PIM": {
-              "me": 10.0,
-              "result": "LOSS"
+              "me": 18.0,
+              "result": "TIE"
             },
             "SOG": {
-              "me": 54.0,
+              "me": 87.0,
               "result": "WIN"
             },
             "HIT": {
-              "me": 11.0,
+              "me": 18.0,
               "result": "LOSS"
             }
           },
           "my_wins": 1,
-          "opp_wins": 9,
-          "ties": 1,
+          "opp_wins": 8,
+          "ties": 2,
           "winner": "opp"
         }
       },
@@ -1655,5 +1662,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-13T01:06:39.286022+00:00"
+  "updated_at": "2026-12-14T00:49:06.481546+00:00"
 }
