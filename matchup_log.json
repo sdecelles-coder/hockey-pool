@@ -183,13 +183,13 @@
               "winner": "opp"
             },
             "A": {
-              "me": 197.0,
-              "opp": 207.0,
+              "me": 198.0,
+              "opp": 208.0,
               "winner": "opp"
             },
             "+/-": {
-              "me": 135.0,
-              "opp": 75.0,
+              "me": 133.0,
+              "opp": 74.0,
               "winner": "mine"
             },
             "PIM": {
@@ -199,17 +199,17 @@
             },
             "PPP": {
               "me": 90.0,
-              "opp": 111.0,
+              "opp": 112.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 872.0,
-              "opp": 849.0,
+              "me": 878.0,
+              "opp": 863.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 237.0,
-              "opp": 204.0,
+              "me": 239.0,
+              "opp": 207.0,
               "winner": "mine"
             },
             "W": {
@@ -223,12 +223,12 @@
               "winner": "mine"
             },
             "GAA": {
-              "me": 2.463,
+              "me": 2.43,
               "opp": 3.274,
               "winner": "mine"
             },
             "SV%": {
-              "me": 0.9061,
+              "me": 0.9075,
               "opp": 0.8831,
               "winner": "mine"
             }
@@ -244,50 +244,50 @@
               "result": "LOSS"
             },
             "PPP": {
-              "me": 0.0,
-              "result": "LOSS"
+              "me": 3.0,
+              "result": "WIN"
             },
             "SO": {
               "me": 0.0,
               "result": "TIE"
             },
             "GAA": {
-              "me": null,
+              "me": 2.12472949,
               "result": "LOSS"
             },
             "SV%": {
-              "me": 0.0,
+              "me": 0.92105263,
               "result": "LOSS"
             },
             "G": {
-              "me": 1.0,
-              "result": "LOSS"
+              "me": 4.0,
+              "result": "WIN"
             },
             "A": {
-              "me": 1.0,
-              "result": "LOSS"
+              "me": 8.0,
+              "result": "TIE"
             },
             "+/-": {
-              "me": -1.0,
-              "result": "LOSS"
-            },
-            "PIM": {
-              "me": 2.0,
-              "result": "LOSS"
-            },
-            "SOG": {
               "me": 8.0,
               "result": "WIN"
             },
+            "PIM": {
+              "me": 6.0,
+              "result": "TIE"
+            },
+            "SOG": {
+              "me": 27.0,
+              "result": "WIN"
+            },
             "HIT": {
-              "me": 5.0,
+              "me": 8.0,
               "result": "WIN"
             }
           },
-          "my_wins": 2,
-          "opp_wins": 8,
-          "ties": 1,
-          "winner": "opp"
+          "my_wins": 5,
+          "opp_wins": 3,
+          "ties": 3,
+          "winner": "mine"
         }
       },
       "history": [
@@ -1792,5 +1792,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-16T04:17:23.466484+00:00"
+  "updated_at": "2026-12-16T19:25:57.843606+00:00"
 }
