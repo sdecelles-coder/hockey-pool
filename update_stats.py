@@ -70,10 +70,14 @@ def fetch_all(endpoint: str, sort_prop: str) -> list:
             "sort": json.dumps([
                 {"property": sort_prop, "direction": "DESC"},
                 {"property": "playerId", "direction": "ASC"},
-            ]),
+            ], separators=(",", ":")),  # JSON compact : sinon 400 (SORT)
             "start": start,
             "limit": limit,
-            "cayenneExp": f"seasonId={SEASON} and gameTypeId={GAME_TYPE}",
+            # Forme « canonique » exigée par l'API depuis déc. 2026 (sinon 400
+            # « Unsupported request (SEASON / CANONICAL_ORDER) ») : gameTypeId
+            # d'abord, puis la saison sous forme d'intervalle <= / >=.
+            "cayenneExp": (f"gameTypeId={GAME_TYPE} and seasonId<={SEASON}"
+                           f" and seasonId>={SEASON}"),
         }
         # Ajout du paramètre verify=VERIFY_SSL ici
         r = requests.get(f"{STATS_BASE}/{endpoint}", params=params, timeout=TIMEOUT, verify=VERIFY_SSL)
