@@ -2,86 +2,14 @@
   "seasons": {
     "2027": {
       "current": {
-        "period": 12,
+        "period": 13,
         "my_team": "Quebec Nordic",
-        "opponent": "Montreal Canadiens",
-        "started": "2026-12-15",
+        "opponent": "Tampa Bay Lightning",
+        "started": "2026-12-21",
         "injury_seen": {
-          "jack eichel": {
-            "name": "Jack Eichel",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "jason robertson": {
-            "name": "Jason Robertson",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "logan stankoven": {
-            "name": "Logan Stankoven",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "dylan guenther": {
-            "name": "Dylan Guenther",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "ivar stenberg": {
-            "name": "Ivar Stenberg",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "kirill marchenko": {
-            "name": "Kirill Marchenko",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "adam fox": {
-            "name": "Adam Fox",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "sam malinski": {
-            "name": "Sam Malinski",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "philip broberg": {
-            "name": "Philip Broberg",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "yaroslav askarov": {
-            "name": "Yaroslav Askarov",
-            "team": "opp",
-            "status": "INJURY_RESERVE",
-            "injured": true
-          },
-          "luke hughes": {
-            "name": "Luke Hughes",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "auston matthews": {
-            "name": "Auston Matthews",
-            "team": "opp",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "arturs silovs": {
-            "name": "Arturs Silovs",
-            "team": "opp",
+          "matthew tkachuk": {
+            "name": "Matthew Tkachuk",
+            "team": "mine",
             "status": "ACTIVE",
             "injured": false
           },
@@ -99,12 +27,6 @@
           },
           "alex debrincat": {
             "name": "Alex DeBrincat",
-            "team": "mine",
-            "status": "ACTIVE",
-            "injured": false
-          },
-          "lucas raymond": {
-            "name": "Lucas Raymond",
             "team": "mine",
             "status": "ACTIVE",
             "injured": false
@@ -130,7 +52,7 @@
           "andrei vasilevskiy": {
             "name": "Andrei Vasilevskiy",
             "team": "mine",
-            "status": "OUT",
+            "status": "DAY_TO_DAY",
             "injured": true
           },
           "joel hofer": {
@@ -162,6 +84,84 @@
             "team": "mine",
             "status": "ACTIVE",
             "injured": false
+          },
+          "jake guentzel": {
+            "name": "Jake Guentzel",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "filip forsberg": {
+            "name": "Filip Forsberg",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "cutter gauthier": {
+            "name": "Cutter Gauthier",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "quinn hughes": {
+            "name": "Quinn Hughes",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "sam dickinson": {
+            "name": "Sam Dickinson",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "logan thompson": {
+            "name": "Logan Thompson",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "morgan geekie": {
+            "name": "Morgan Geekie",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "ivan barbashev": {
+            "name": "Ivan Barbashev",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "will cuylle": {
+            "name": "Will Cuylle",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "shea theodore": {
+            "name": "Shea Theodore",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "dylan garand": {
+            "name": "Dylan Garand",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "jack quinn": {
+            "name": "Jack Quinn",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
+          },
+          "seth jones": {
+            "name": "Seth Jones",
+            "team": "opp",
+            "status": "ACTIVE",
+            "injured": false
           }
         },
         "injury_events": [
@@ -170,131 +170,124 @@
             "team": "mine",
             "from": "ACTIVE",
             "to": "DAY_TO_DAY",
-            "date": "2026-12-16"
-          },
-          {
-            "name": "Yaroslav Askarov",
-            "team": "opp",
-            "from": "ACTIVE",
-            "to": "INJURY_RESERVE",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ],
-        "last_snapshot": "2026-12-20",
+        "last_snapshot": "2026-12-21",
         "dataset": "live",
         "prediction": {
           "cats": {
             "G": {
               "me": 124.0,
-              "opp": 117.0,
-              "winner": "mine"
-            },
-            "A": {
-              "me": 206.0,
-              "opp": 216.0,
+              "opp": 132.0,
               "winner": "opp"
             },
+            "A": {
+              "me": 220.0,
+              "opp": 197.0,
+              "winner": "mine"
+            },
             "+/-": {
-              "me": 133.0,
-              "opp": 72.0,
+              "me": 136.0,
+              "opp": 38.0,
               "winner": "mine"
             },
             "PIM": {
-              "me": 171.0,
-              "opp": 116.0,
+              "me": 217.0,
+              "opp": 164.0,
               "winner": "mine"
             },
             "PPP": {
-              "me": 98.0,
-              "opp": 119.0,
+              "me": 107.0,
+              "opp": 117.0,
               "winner": "opp"
             },
             "SOG": {
-              "me": 942.0,
-              "opp": 919.0,
+              "me": 946.0,
+              "opp": 933.0,
               "winner": "mine"
             },
             "HIT": {
-              "me": 251.0,
-              "opp": 222.0,
-              "winner": "mine"
+              "me": 316.0,
+              "opp": 466.0,
+              "winner": "opp"
             },
             "W": {
               "me": 28.0,
-              "opp": 19.0,
+              "opp": 23.0,
               "winner": "mine"
             },
             "SO": {
               "me": 3.0,
-              "opp": 2.0,
-              "winner": "mine"
+              "opp": 3.0,
+              "winner": "tie"
             },
             "GAA": {
               "me": 2.433,
-              "opp": 3.272,
+              "opp": 2.814,
               "winner": "mine"
             },
             "SV%": {
               "me": 0.9079,
-              "opp": 0.8839,
+              "opp": 0.8946,
               "winner": "mine"
             }
           },
-          "my_wins": 9,
-          "opp_wins": 2,
+          "my_wins": 7,
+          "opp_wins": 3,
           "predicted_winner": "mine"
         },
         "actual_live": {
           "cats": {
             "W": {
-              "me": 2.0,
-              "result": "LOSS"
+              "me": 0.0,
+              "result": "TIE"
             },
             "PPP": {
-              "me": 11.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "SO": {
               "me": 0.0,
               "result": "TIE"
             },
             "GAA": {
-              "me": 2.34489497,
-              "result": "WIN"
+              "me": null,
+              "result": "TIE"
             },
             "SV%": {
-              "me": 0.92,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "G": {
-              "me": 16.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "A": {
-              "me": 16.0,
+              "me": 0.0,
               "result": "TIE"
             },
             "+/-": {
-              "me": 8.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "PIM": {
-              "me": 23.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "SOG": {
-              "me": 91.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             },
             "HIT": {
-              "me": 20.0,
-              "result": "WIN"
+              "me": 0.0,
+              "result": "TIE"
             }
           },
-          "my_wins": 8,
-          "opp_wins": 1,
-          "ties": 2,
-          "winner": "mine"
+          "my_wins": 0,
+          "opp_wins": 0,
+          "ties": 11,
+          "winner": "tie"
         }
       },
       "history": [
@@ -1795,9 +1788,146 @@
             }
           ],
           "finalized_at": "2026-12-15"
+        },
+        {
+          "period": 12,
+          "my_team": "Quebec Nordic",
+          "opponent": "Montreal Canadiens",
+          "prediction": {
+            "cats": {
+              "G": {
+                "me": 124.0,
+                "opp": 117.0,
+                "winner": "mine"
+              },
+              "A": {
+                "me": 206.0,
+                "opp": 216.0,
+                "winner": "opp"
+              },
+              "+/-": {
+                "me": 133.0,
+                "opp": 72.0,
+                "winner": "mine"
+              },
+              "PIM": {
+                "me": 171.0,
+                "opp": 116.0,
+                "winner": "mine"
+              },
+              "PPP": {
+                "me": 98.0,
+                "opp": 119.0,
+                "winner": "opp"
+              },
+              "SOG": {
+                "me": 942.0,
+                "opp": 919.0,
+                "winner": "mine"
+              },
+              "HIT": {
+                "me": 251.0,
+                "opp": 222.0,
+                "winner": "mine"
+              },
+              "W": {
+                "me": 28.0,
+                "opp": 19.0,
+                "winner": "mine"
+              },
+              "SO": {
+                "me": 3.0,
+                "opp": 2.0,
+                "winner": "mine"
+              },
+              "GAA": {
+                "me": 2.433,
+                "opp": 3.272,
+                "winner": "mine"
+              },
+              "SV%": {
+                "me": 0.9079,
+                "opp": 0.8839,
+                "winner": "mine"
+              }
+            },
+            "my_wins": 9,
+            "opp_wins": 2,
+            "predicted_winner": "mine"
+          },
+          "actual": {
+            "cats": {
+              "W": {
+                "me": 2.0,
+                "result": "LOSS"
+              },
+              "PPP": {
+                "me": 13.0,
+                "result": "WIN"
+              },
+              "SO": {
+                "me": 0.0,
+                "result": "TIE"
+              },
+              "GAA": {
+                "me": 2.34489497,
+                "result": "WIN"
+              },
+              "SV%": {
+                "me": 0.92,
+                "result": "WIN"
+              },
+              "G": {
+                "me": 20.0,
+                "result": "WIN"
+              },
+              "A": {
+                "me": 19.0,
+                "result": "WIN"
+              },
+              "+/-": {
+                "me": 10.0,
+                "result": "WIN"
+              },
+              "PIM": {
+                "me": 37.0,
+                "result": "WIN"
+              },
+              "SOG": {
+                "me": 107.0,
+                "result": "WIN"
+              },
+              "HIT": {
+                "me": 29.0,
+                "result": "WIN"
+              }
+            },
+            "my_wins": 9,
+            "opp_wins": 1,
+            "ties": 1,
+            "winner": "mine"
+          },
+          "predicted_correctly": true,
+          "injuries": [
+            {
+              "name": "Andrei Vasilevskiy",
+              "team": "mine",
+              "from": "ACTIVE",
+              "to": "DAY_TO_DAY",
+              "date": "2026-12-16"
+            },
+            {
+              "name": "Yaroslav Askarov",
+              "team": "opp",
+              "from": "ACTIVE",
+              "to": "INJURY_RESERVE",
+              "date": "2026-12-20"
+            }
+          ],
+          "finalized_at": "2026-12-21"
         }
       ]
     }
   },
-  "updated_at": "2026-12-20T18:49:09.384449+00:00"
+  "updated_at": "2026-12-21T18:53:40.264469+00:00"
 }
