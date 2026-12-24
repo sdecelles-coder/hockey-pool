@@ -1,6 +1,6 @@
 {
   "season": "20262027",
-  "updated_at": "2026-12-23T16:33:14.733770+00:00",
+  "updated_at": "2026-12-24T16:26:33.671076+00:00",
   "players": [
     {
       "playerId": 8478402,
@@ -991,6 +991,25 @@
       "hits": 32
     },
     {
+      "playerId": 8478460,
+      "name": "Zach Werenski",
+      "puckpedia_slug": "zach-werenski",
+      "type": "skater",
+      "team": "CBJ",
+      "teams_all": "CBJ",
+      "position": "D",
+      "age": 29,
+      "gp": 36,
+      "goals": 9,
+      "assists": 25,
+      "points": 34,
+      "plus_minus": 17,
+      "pim": 8,
+      "ppp": 7,
+      "sog": 119,
+      "hits": 16
+    },
+    {
       "playerId": 8482097,
       "name": "Jack Quinn",
       "puckpedia_slug": "jack-quinn",
@@ -1065,25 +1084,6 @@
       "ppp": 11,
       "sog": 78,
       "hits": 39
-    },
-    {
-      "playerId": 8478460,
-      "name": "Zach Werenski",
-      "puckpedia_slug": "zach-werenski",
-      "type": "skater",
-      "team": "CBJ",
-      "teams_all": "CBJ",
-      "position": "D",
-      "age": 29,
-      "gp": 36,
-      "goals": 9,
-      "assists": 24,
-      "points": 33,
-      "plus_minus": 17,
-      "pim": 8,
-      "ppp": 7,
-      "sog": 119,
-      "hits": 16
     },
     {
       "playerId": 8479987,
