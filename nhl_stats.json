@@ -1,6 +1,6 @@
 {
   "season": "20262027",
-  "updated_at": "2026-12-25T16:31:16.196421+00:00",
+  "updated_at": "2026-12-26T15:40:00.528981+00:00",
   "players": [
     {
       "playerId": 8478402,
@@ -694,7 +694,7 @@
       "team": "ANA",
       "teams_all": "ANA",
       "position": "C",
-      "age": 21,
+      "age": 22,
       "gp": 34,
       "goals": 11,
       "assists": 27,
@@ -8674,7 +8674,7 @@
       "team": "ANA",
       "teams_all": "ANA",
       "position": "R",
-      "age": 24,
+      "age": 25,
       "gp": 25,
       "goals": 2,
       "assists": 6,
